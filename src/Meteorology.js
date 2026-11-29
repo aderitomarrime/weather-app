@@ -8,7 +8,10 @@ class Meteorology {
       if (response.ok) {
         let meteorologicalData = await response.json();
         return meteorologicalData;
+      }else {
+        throw new Error("not found")
       }
+
     } catch (error) {
       console.error(error);
     } finally {

@@ -1,7 +1,10 @@
 import "./styles.css";
-import { Meteorology } from "./meteorology.js";
+import { Meteorology } from "./Meteorology.js";
+import { DomManipulation } from "./DomManipulation.js";
 
-let meteoData = Meteorology.getMeteorologicalData("Rio de Janeiro");
+DomManipulation.searchMeteorologicalData();
+Meteorology
+let meteoData = Meteorology.getMeteorologicalData("Maputo");
 let usefulMeteorologicalData = null;
 
 meteoData.then((response) => {

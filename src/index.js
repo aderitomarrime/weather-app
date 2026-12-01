@@ -3,7 +3,7 @@ import { Meteorology } from "./Meteorology.js";
 import { DomManipulation } from "./DomManipulation.js";
 
 DomManipulation.searchMeteorologicalData();
-Meteorology
+
 let meteoData = Meteorology.getMeteorologicalData("Maputo");
 let usefulMeteorologicalData = null;
 

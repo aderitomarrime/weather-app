@@ -8,10 +8,9 @@ class Meteorology {
       if (response.ok) {
         let meteorologicalData = await response.json();
         return meteorologicalData;
-      }else {
-        throw new Error("not found")
+      } else {
+        throw new Error("not found");
       }
-
     } catch (error) {
       console.error(error);
     } finally {
@@ -32,6 +31,7 @@ class Meteorology {
     const pressure = meteorologicalData.currentConditions.pressure;
     const sunrise = meteorologicalData.currentConditions.sunrise;
     const sunset = meteorologicalData.currentConditions.sunset;
+    const precipprob = meteorologicalData.days[0].precipprob;
 
     const usefulMeteorologicalData = {
       address,
@@ -46,6 +46,7 @@ class Meteorology {
       pressure,
       sunrise,
       sunset,
+      precipprob,
     };
 
     return usefulMeteorologicalData;

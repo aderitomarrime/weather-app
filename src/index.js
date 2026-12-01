@@ -9,5 +9,5 @@ let usefulMeteorologicalData = null;
 
 meteoData.then((response) => {
   usefulMeteorologicalData = Meteorology.getUsefulMeteorologicalData(response);
-  console.log(usefulMeteorologicalData);
+  DomManipulation.showWeatherDataFromToday(usefulMeteorologicalData);
 });

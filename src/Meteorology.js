@@ -32,6 +32,7 @@ class Meteorology {
     const sunrise = meteorologicalData.currentConditions.sunrise;
     const sunset = meteorologicalData.currentConditions.sunset;
     const precipprob = meteorologicalData.days[0].precipprob;
+    const date = meteorologicalData.days[0].datetime;
 
     const usefulMeteorologicalData = {
       address,
@@ -47,6 +48,7 @@ class Meteorology {
       sunrise,
       sunset,
       precipprob,
+      date,
     };
 
     return usefulMeteorologicalData;

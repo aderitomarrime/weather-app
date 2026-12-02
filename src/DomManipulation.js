@@ -32,6 +32,7 @@ class DomManipulation {
     //show weather data from today in the page
     static showWeatherDataFromToday(weatherData){
         console.log(weatherData)
+        let activeThermometriScale = "celsius";
 
         const header = document.querySelector(".header");
         const headerLeft = document.querySelector(".header .left")
@@ -58,15 +59,22 @@ class DomManipulation {
         const weatherIcon = document.createElement("img")
         const conditions = document.createElement("h3")
         const tempMaxMin = document.createElement("div")
+        const tempMaxContainer = document.createElement("div")
+        const tempMinContainer = document.createElement("div")
+        const tempMaxContainerLabel = document.createElement("p")
+        const tempMinContainerLabel = document.createElement("p")
         const tempMax = document.createElement("p")
         const tempMin = document.createElement("p")
         let icon = null;
 
-        heroTemp.classList = "temp";
-        heroTempExtra.classList = "temp-extra";
-        heroIcon.classList = "icon";
+        heroTemp.className = "temp";
+        heroTempExtra.className = "temp-extra";
+        heroIcon.className = "icon";
 
-        tempMaxMin.classList = "max-min";
+        buttonCelsius.className = "active"
+        tempMaxMin.className = "max-min";
+        tempMaxContainer.className = "max";
+        tempMinContainer.className = "min";
 
         address.textContent = `${weatherData.address}`;
         today.textContent = `${weatherData.date}`;
@@ -77,11 +85,16 @@ class DomManipulation {
         buttonFahrenheit.textContent = "°F";
         heroTempFeelsLike.textContent = `Feels like: ${weatherData.feelslike}`
         conditions.textContent = `${weatherData.conditions}`
-        tempMax.textContent = `Max: ${weatherData.tempmax}`
-        tempMin.textContent = `Min: ${weatherData.tempmin}`
+        tempMax.textContent = `${weatherData.tempmax}`
+        tempMin.textContent = `${weatherData.tempmin}`
+        tempMaxContainerLabel.textContent = "Max:"
+        tempMinContainerLabel.textContent = "Min:"
 
         icon = Temperature.getConditionIcon(weatherData.icon);
         weatherIcon.setAttribute("src", `${icon}`);
+
+        let temnow = Temperature.convertCelsiusToFahrenheit(weatherData.temp)
+        Temperature.convertFahrenheitToCelsius(temnow);
 
         headerLeft.appendChild(address);
         headerLeft.appendChild(today);
@@ -97,8 +110,12 @@ class DomManipulation {
         heroIcon.appendChild(weatherIcon)
         heroIcon.appendChild(conditions)
         heroIcon.appendChild(tempMaxMin)
-        tempMaxMin.appendChild(tempMax)
-        tempMaxMin.appendChild(tempMin)
+        tempMaxContainer.appendChild(tempMaxContainerLabel)
+        tempMinContainer.appendChild(tempMinContainerLabel)
+        tempMaxContainer.appendChild(tempMax)
+        tempMinContainer.appendChild(tempMin)
+        tempMaxMin.appendChild(tempMaxContainer)
+        tempMaxMin.appendChild(tempMinContainer)
 
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.windspeed, wind, "kmk/h", "Wind speed")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.humidity, humidity, "%", "Humidity")
@@ -106,8 +123,31 @@ class DomManipulation {
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.precipprob, rain, "%", "Rain probability")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.sunrise, sunrise, "", "Sunrise")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.sunset, sunset, "", "Sunset")
+
+        //if clicked and active scale is celsius convert temp to fahrenheit
+        buttonCelsius.addEventListener("click", ()=> {
+            if(activeThermometriScale != "celsius") {
+                let elements = [heroTempTitle, tempMax, tempMin]
+                DomManipulation.changeThermometriScale(elements,activeThermometriScale)
+                buttonCelsius.className = "active";
+                buttonFahrenheit.className = "";
+                activeThermometriScale = "celsius"
+            }
+        })
+
+        //if clicked and active scale is fahrenheit convert temp to celsius
+        buttonFahrenheit.addEventListener("click", ()=> {
+            if(activeThermometriScale != "fahrenheit") {
+                let elements = [heroTempTitle, tempMax, tempMin]
+                DomManipulation.changeThermometriScale(elements,activeThermometriScale)
+                buttonCelsius.className = ""
+                buttonFahrenheit.className = "active";
+                activeThermometriScale = "fahrenheit"
+            }
+        })
     }
 
+    //function to create a model os box that olds one weather information
     static createContainerForWeatherInformation(parentElement, value, valueIcon, unit, label) {
         const container = document.createElement("div")
         const containerIcon = document.createElement("div")
@@ -116,9 +156,9 @@ class DomManipulation {
         const weatherTitle = document.createElement("h3")
         const weatherLabel = document.createElement("p")
 
-        container.classList = "container";
-        containerIcon.classList = "container-icon";
-        containerInfo.classList = "container-info";
+        container.className = "container";
+        containerIcon.className = "container-icon";
+        containerInfo.className = "container-info";
 
         weatherTitle.textContent = `${value} ${unit}`
         weatherLabel.textContent = `${label}`;
@@ -130,6 +170,22 @@ class DomManipulation {
         containerInfo.appendChild(weatherTitle)
         containerInfo.appendChild(weatherLabel);
         parentElement.appendChild(container)
+    }
+
+    // a function to change the weather scale, celsius to fahrenheit or vice versa
+    static changeThermometriScale(array,scale) {
+        array.forEach(element => {
+            let temp = Number(element.textContent)
+            let convertedTemp = null;
+
+            if(scale == "celsius") {
+                convertedTemp = Temperature.convertCelsiusToFahrenheit(temp)
+            }else {
+                convertedTemp = Temperature.convertFahrenheitToCelsius(temp)
+            }
+            
+            element.textContent = convertedTemp;
+        });
     }
 }
 

@@ -45,6 +45,18 @@ class Temperature {
 
         return icon;
     }
+
+    static convertCelsiusToFahrenheit(tempInCelsius) {
+        let fahrenheit =(tempInCelsius * 9/5) + 32 
+        fahrenheit = fahrenheit.toFixed(1);
+        return fahrenheit
+    }
+
+    static convertFahrenheitToCelsius(tempInFahrenheit) {
+        let celsius = (tempInFahrenheit - 32) * 5/9;
+        celsius = celsius.toFixed(1);
+        return celsius
+    }
 }
 
 export { Temperature }

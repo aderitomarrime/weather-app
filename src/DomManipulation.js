@@ -140,6 +140,11 @@ class DomManipulation {
         tempMaxMin.appendChild(tempMin)
 
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.windspeed, wind, "kmk/h", "Wind")
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.humidity, humidity, "%", "Humidity")
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.pressure, pressure, "hPa", "Pressure")
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.precipprob, rain, "hPa", "Rain")
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.sunrise, sunrise, "", "Sunrise")
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.sunset, sunset, "", "Sunset")
     }
 
     static createContainerForWeatherInformation(parentElement, value, valueIcon, unit, label) {

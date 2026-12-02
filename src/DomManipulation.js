@@ -1,5 +1,12 @@
 import { Meteorology } from "./Meteorology.js";
 
+import humidity from "./images/humidity.svg";
+import pressure from "./images/pressure.svg";
+import rain from "./images/rain.svg";
+import sunrise from "./images/sunrise.svg";
+import sunset from "./images/sunset.svg";
+import wind from "./images/wind.svg";
+
 class DomManipulation {
 
     // Search meteorological data from user input
@@ -57,12 +64,14 @@ class DomManipulation {
         heroTemp.classList = "temp";
         heroTempExtra.classList = "temp-extra";
         heroIcon.classList = "icon";
+
         tempMaxMin.classList = "max-min";
 
         address.textContent = `${weatherData.address}`;
         today.textContent = `${weatherData.date}`;
 
         heroTempTitle.textContent = `${weatherData.temp}`
+
         buttonCelsius.textContent = "°C"
         buttonFahrenheit.textContent = "°F";
         heroTempFeelsLike.textContent = `Feels like: ${weatherData.feelslike}`
@@ -111,7 +120,6 @@ class DomManipulation {
         }else {
             icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/partly-cloudy-day.svg`
         }
-
         weatherIcon.setAttribute("src", `${icon}`);
 
         headerLeft.appendChild(address);
@@ -130,6 +138,32 @@ class DomManipulation {
         heroIcon.appendChild(tempMaxMin)
         tempMaxMin.appendChild(tempMax)
         tempMaxMin.appendChild(tempMin)
+
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.windspeed, wind, "kmk/h", "Wind")
+    }
+
+    static createContainerForWeatherInformation(parentElement, value, valueIcon, unit, label) {
+        const container = document.createElement("div")
+        const containerIcon = document.createElement("div")
+        const containerInfo = document.createElement("div")
+        const weatherInfoIcon = document.createElement("img")
+        const weatherTitle = document.createElement("h3")
+        const weatherLabel = document.createElement("p")
+
+        container.classList = "container";
+        containerIcon.classList = "container-icon";
+        containerInfo.classList = "container-info";
+
+        weatherTitle.textContent = `${value} ${unit}`
+        weatherLabel.textContent = `${label}`;
+        weatherInfoIcon.setAttribute("src", `${valueIcon}`);
+
+        container.appendChild(containerIcon)
+        container.appendChild(containerInfo)
+        containerIcon.appendChild(weatherInfoIcon)
+        containerInfo.appendChild(weatherTitle)
+        containerInfo.appendChild(weatherLabel);
+        parentElement.appendChild(container)
     }
 }
 

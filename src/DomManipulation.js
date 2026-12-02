@@ -1,4 +1,5 @@
 import { Meteorology } from "./Meteorology.js";
+import { Temperature } from "./Temperature.js";
 
 import humidity from "./images/humidity.svg";
 import pressure from "./images/pressure.svg";
@@ -79,47 +80,7 @@ class DomManipulation {
         tempMax.textContent = `Max: ${weatherData.tempmax}`
         tempMin.textContent = `Min: ${weatherData.tempmin}`
 
-        if(weatherData.icon == 'snow') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/snow.svg`;
-        }else if(weatherData.icon == 'snow-showers-day') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/snow-showers-day.svg`;
-        }else if(weatherData.icon == 'snow-showers-night') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/snow-showers-night.svg`;
-        }else if(weatherData.icon == 'thunder-rain') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder-rain.svg`;
-        }else if(weatherData.icon == 'thunder-showers-day') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder-showers-day.svg`;
-        }else if(weatherData.icon == 'thunder-showers-night') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder-showers-night.svg`;
-        }else if(weatherData.icon == 'rain') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/rain.svg`;
-        }else if(weatherData.icon == 'showers-day') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/showers-day.svg`;
-        }else if(weatherData.icon == 'showers-night') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/showers-night.svg`;
-        }else if(weatherData.icon == 'fog') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/fog.svg`;
-        }else if(weatherData.icon == 'wind') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/wind.svg`;
-        }else if(weatherData.icon == 'cloudy') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/cloudy.svg`;
-        }else if(weatherData.icon == 'partly-cloudy-day') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/partly-cloudy-day.svg`
-        }else if(weatherData.icon == 'partly-cloudy-night') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/partly-cloudy-night.svg`;
-        }else if(weatherData.icon == 'clear-day') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/clear-day.svg`;
-        }else if(weatherData.icon == 'clear-night') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/clear-night.svg`;
-        }else if(weatherData.icon == 'thunder') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder.svg`;
-        }else if(weatherData.icon == 'sleet') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/sleet.svg`;
-        }else if(weatherData.icon == 'hail') {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/hail.svg`;
-        }else {
-            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/partly-cloudy-day.svg`
-        }
+        icon = Temperature.getConditionIcon(weatherData.icon);
         weatherIcon.setAttribute("src", `${icon}`);
 
         headerLeft.appendChild(address);
@@ -139,7 +100,7 @@ class DomManipulation {
         tempMaxMin.appendChild(tempMax)
         tempMaxMin.appendChild(tempMin)
 
-        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.windspeed, wind, "kmk/h", "Wind")
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.windspeed, wind, "kmk/h", "Wind speed")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.humidity, humidity, "%", "Humidity")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.pressure, pressure, "hPa", "Pressure")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.precipprob, rain, "%", "Rain probability")

@@ -21,8 +21,8 @@ class Meteorology {
   static getUsefulMeteorologicalData(meteorologicalData) {
     const address = meteorologicalData.address;
     const temp = meteorologicalData.currentConditions.temp;
-    const tempMax = meteorologicalData.days[0].tempmax;
-    const tempMin = meteorologicalData.days[0].tempmin;
+    const tempmax = meteorologicalData.days[0].tempmax;
+    const tempmin = meteorologicalData.days[0].tempmin;
     const feelslike = meteorologicalData.currentConditions.feelslike;
     const conditions = meteorologicalData.currentConditions.conditions;
     const humidity = meteorologicalData.currentConditions.humidity;
@@ -37,8 +37,8 @@ class Meteorology {
     const usefulMeteorologicalData = {
       address,
       temp,
-      tempMax,
-      tempMin,
+      tempmax,
+      tempmin,
       feelslike,
       conditions,
       humidity,

@@ -27,17 +27,19 @@ class DomManipulation {
 
         const header = document.querySelector(".header");
         const headerLeft = document.querySelector(".header .left")
+
         const hero = document.querySelector(".hero");
         const heroTitle = document.querySelector(".hero .title");
         const heroLeft = document.querySelector(".hero .main-containers .left")
         const heroRight = document.querySelector(".hero .main-containers .right")
         
         headerLeft.textContent = ``;
+        heroLeft.textContent = ``;
+        heroRight.textContent = ``;
 
         const address = document.createElement("h1");
         const today = document.createElement("p");
 
-        const heroTitleText = document.createElement("h2");
         const heroTemp = document.createElement("div");
         const heroTempExtra = document.createElement("div");
         const heroTempTitle = document.createElement("h1");
@@ -45,24 +47,76 @@ class DomManipulation {
         const buttonFahrenheit = document.createElement("button");
         const heroTempFeelsLike = document.createElement("p");
         const heroIcon = document.createElement("div");
+        const weatherIcon = document.createElement("img")
+        const conditions = document.createElement("h3")
+        const tempMaxMin = document.createElement("div")
+        const tempMax = document.createElement("p")
+        const tempMin = document.createElement("p")
+        let icon = null;
 
         heroTemp.classList = "temp";
         heroTempExtra.classList = "temp-extra";
         heroIcon.classList = "icon";
+        tempMaxMin.classList = "max-min";
 
         address.textContent = `${weatherData.address}`;
         today.textContent = `${weatherData.date}`;
 
-        heroTitleText.textContent = "Today's Weather"
         heroTempTitle.textContent = `${weatherData.temp}`
         buttonCelsius.textContent = "°C"
         buttonFahrenheit.textContent = "°F";
         heroTempFeelsLike.textContent = `Feels like: ${weatherData.feelslike}`
+        conditions.textContent = `${weatherData.conditions}`
+        tempMax.textContent = `Max: ${weatherData.tempmax}`
+        tempMin.textContent = `Min: ${weatherData.tempmin}`
+
+        if(weatherData.icon == 'snow') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/snow.svg`;
+        }else if(weatherData.icon == 'snow-showers-day') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/snow-showers-day.svg`;
+        }else if(weatherData.icon == 'snow-showers-night') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/snow-showers-night.svg`;
+        }else if(weatherData.icon == 'thunder-rain') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder-rain.svg`;
+        }else if(weatherData.icon == 'thunder-showers-day') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder-showers-day.svg`;
+        }else if(weatherData.icon == 'thunder-showers-night') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder-showers-night.svg`;
+        }else if(weatherData.icon == 'rain') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/rain.svg`;
+        }else if(weatherData.icon == 'showers-day') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/showers-day.svg`;
+        }else if(weatherData.icon == 'showers-night') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/showers-night.svg`;
+        }else if(weatherData.icon == 'fog') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/fog.svg`;
+        }else if(weatherData.icon == 'wind') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/wind.svg`;
+        }else if(weatherData.icon == 'cloudy') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/cloudy.svg`;
+        }else if(weatherData.icon == 'partly-cloudy-day') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/partly-cloudy-day.svg`
+        }else if(weatherData.icon == 'partly-cloudy-night') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/partly-cloudy-night.svg`;
+        }else if(weatherData.icon == 'clear-day') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/clear-day.svg`;
+        }else if(weatherData.icon == 'clear-night') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/clear-night.svg`;
+        }else if(weatherData.icon == 'thunder') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/thunder.svg`;
+        }else if(weatherData.icon == 'sleet') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/sleet.svg`;
+        }else if(weatherData.icon == 'hail') {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/hail.svg`;
+        }else {
+            icon = `https://raw.githubusercontent.com/visualcrossing/WeatherIcons/refs/heads/main/SVG/2nd%20Set%20-%20Color/partly-cloudy-day.svg`
+        }
+
+        weatherIcon.setAttribute("src", `${icon}`);
 
         headerLeft.appendChild(address);
         headerLeft.appendChild(today);
 
-        heroTitle.appendChild(heroTitleText);
         heroLeft.appendChild(heroTemp);
         heroLeft.appendChild(heroIcon);
 
@@ -71,6 +125,11 @@ class DomManipulation {
         heroTempExtra.appendChild(buttonCelsius)
         heroTempExtra.appendChild(buttonFahrenheit)
         heroTemp.appendChild(heroTempFeelsLike)
+        heroIcon.appendChild(weatherIcon)
+        heroIcon.appendChild(conditions)
+        heroIcon.appendChild(tempMaxMin)
+        tempMaxMin.appendChild(tempMax)
+        tempMaxMin.appendChild(tempMin)
     }
 }
 

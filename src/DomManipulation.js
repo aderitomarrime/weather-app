@@ -142,7 +142,7 @@ class DomManipulation {
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.windspeed, wind, "kmk/h", "Wind")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.humidity, humidity, "%", "Humidity")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.pressure, pressure, "hPa", "Pressure")
-        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.precipprob, rain, "hPa", "Rain")
+        DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.precipprob, rain, "%", "Rain probability")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.sunrise, sunrise, "", "Sunrise")
         DomManipulation.createContainerForWeatherInformation(heroRight, weatherData.sunset, sunset, "", "Sunset")
     }

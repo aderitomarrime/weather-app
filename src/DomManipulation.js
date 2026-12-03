@@ -24,6 +24,10 @@ class DomManipulation {
                 if(typeof response === 'object') {
                     let usefulMeteorologicalData = Meteorology.getUsefulMeteorologicalData(response);
                     this.showWeatherDataFromToday(usefulMeteorologicalData);
+
+                    //remove the current day
+                    response.days.splice(0,1)
+                    DomManipulation.showNextDaysWeather(response.days);
                 }
             })
         })
@@ -186,6 +190,58 @@ class DomManipulation {
             
             element.textContent = convertedTemp;
         });
+    }
+
+    static showNextDaysWeather(days){
+
+        const daysTitle = document.querySelector(".next-days .boxes")
+        const daysBoxes = document.querySelector(".next-days .boxes")
+
+        const daysTitleText = document.createElement("h1");
+
+        daysTitle.textContent = ``;
+        daysBoxes.textContent = ``;
+        daysTitleText.textContent = `Next ${days.length} days weather`;
+
+        daysTitle.appendChild(daysTitleText)
+
+        //create box for each weather day
+        days.forEach((day)=> {
+            const dayBox = document.createElement("div");
+            const weekDayContainer = document.createElement("div");
+            const weatherIconContainer = document.createElement("div");
+            const tempContainer = document.createElement("div");
+
+            const weekDay = document.createElement("h2");
+            const weatherIcon = document.createElement("img");
+            const tempMax = document.createElement("p");
+            const tempMin = document.createElement("p");
+            let icon = null;
+
+            dayBox.className = "box";
+            weekDayContainer.className = "week-day";
+            weatherIconContainer.className = "icon-container";
+            tempContainer.className = "temp-container";
+
+            weekDay.textContent = `${day.datetime}`
+            icon = Temperature.getConditionIcon(`${day.icon}`)
+            weatherIcon.src = icon;
+            tempMax.textContent = `${day.tempmax}`
+            tempMin.textContent = `${day.tempmin}`
+
+            dayBox.appendChild(weekDayContainer)
+            dayBox.appendChild(weatherIconContainer)
+            dayBox.appendChild(tempContainer)
+
+            weekDayContainer.appendChild(weekDay)
+            weatherIconContainer.appendChild(weatherIcon)
+            tempContainer.appendChild(tempMax)
+            tempContainer.appendChild(tempMin)
+
+            daysBoxes.appendChild(dayBox)
+        })
+
+        console.log(days)
     }
 }
 

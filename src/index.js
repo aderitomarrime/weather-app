@@ -10,4 +10,8 @@ let usefulMeteorologicalData = null;
 meteoData.then((response) => {
   usefulMeteorologicalData = Meteorology.getUsefulMeteorologicalData(response);
   DomManipulation.showWeatherDataFromToday(usefulMeteorologicalData);
+  
+  //remove the current day
+  response.days.splice(0,1)
+  DomManipulation.showNextDaysWeather(response.days);
 });

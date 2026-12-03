@@ -35,7 +35,7 @@ class DomManipulation {
 
     //show weather data from today in the page
     static showWeatherDataFromToday(weatherData){
-        console.log(weatherData)
+
         let activeThermometriScale = "celsius";
 
         const header = document.querySelector(".header");
@@ -132,9 +132,15 @@ class DomManipulation {
         buttonCelsius.addEventListener("click", ()=> {
             if(activeThermometriScale != "celsius") {
                 let elements = [heroTempTitle, tempMax, tempMin]
+                let nextDays = document.querySelectorAll(".boxes .box .temp-container p");
+                nextDays = Array.from(nextDays);
+
                 DomManipulation.changeThermometriScale(elements,activeThermometriScale)
+                DomManipulation.changeThermometriScale(nextDays,activeThermometriScale) 
+
                 buttonCelsius.className = "active";
                 buttonFahrenheit.className = "";
+
                 activeThermometriScale = "celsius"
             }
         })
@@ -143,10 +149,16 @@ class DomManipulation {
         buttonFahrenheit.addEventListener("click", ()=> {
             if(activeThermometriScale != "fahrenheit") {
                 let elements = [heroTempTitle, tempMax, tempMin]
+                let nextDays = document.querySelectorAll(".boxes .box .temp-container p");
+                nextDays = Array.from(nextDays);
+
                 DomManipulation.changeThermometriScale(elements,activeThermometriScale)
+                DomManipulation.changeThermometriScale(nextDays,activeThermometriScale)
+
                 buttonCelsius.className = ""
                 buttonFahrenheit.className = "active";
                 activeThermometriScale = "fahrenheit"
+
             }
         })
     }
@@ -240,8 +252,6 @@ class DomManipulation {
 
             daysBoxes.appendChild(dayBox)
         })
-
-        console.log(days)
     }
 }
 

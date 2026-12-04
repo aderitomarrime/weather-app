@@ -1,5 +1,6 @@
 import { Meteorology } from "./Meteorology.js";
 import { Temperature } from "./Temperature.js";
+import { format } from "date-fns";
 
 import humidity from "./images/humidity.svg";
 import pressure from "./images/pressure.svg";
@@ -37,6 +38,8 @@ class DomManipulation {
     static showWeatherDataFromToday(weatherData){
 
         let activeThermometriScale = "celsius";
+        let todayDate = new Date();
+        let todayDateFormated = format(todayDate,"EEEE, dd MMMM yyyy | p");
 
         const header = document.querySelector(".header");
         const headerLeft = document.querySelector(".header .left")
@@ -81,7 +84,7 @@ class DomManipulation {
         tempMinContainer.className = "min";
 
         address.textContent = `${weatherData.address}`;
-        today.textContent = `${weatherData.date}`;
+        today.textContent = `${todayDateFormated}`;
 
         heroTempTitle.textContent = `${weatherData.temp}`
 

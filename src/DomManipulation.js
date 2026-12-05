@@ -1,6 +1,6 @@
 import { Meteorology } from "./Meteorology.js";
 import { Temperature } from "./Temperature.js";
-import { format } from "date-fns";
+import { format, parse, parseISO } from "date-fns";
 
 import humidity from "./images/humidity.svg";
 import pressure from "./images/pressure.svg";
@@ -222,6 +222,10 @@ class DomManipulation {
 
         //create box for each weather day
         days.forEach((day)=> {
+            
+            let convertedDay = parseISO(day.datetime);
+            let formatedDay = format(convertedDay, "EEEE")
+
             const dayBox = document.createElement("div");
             const weekDayContainer = document.createElement("div");
             const weatherIconContainer = document.createElement("div");
@@ -238,7 +242,7 @@ class DomManipulation {
             weatherIconContainer.className = "icon-container";
             tempContainer.className = "temp-container";
 
-            weekDay.textContent = `${day.datetime}`
+            weekDay.textContent = `${formatedDay}`
             icon = Temperature.getConditionIcon(`${day.icon}`)
             weatherIcon.src = icon;
             tempMax.textContent = `${day.tempmax}`

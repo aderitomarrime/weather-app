@@ -4,6 +4,7 @@ import { DomManipulation } from "./DomManipulation.js";
 
 DomManipulation.searchMeteorologicalData();
 
+//set default city for meteorological data
 let meteoData = Meteorology.getMeteorologicalData("Maputo");
 let usefulMeteorologicalData = null;
 

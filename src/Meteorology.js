@@ -1,10 +1,14 @@
+import { Loader } from "./Loader.js";
+
 class Meteorology {
   static async getMeteorologicalData(location) {
     try {
+      Loader.addLoadingElement();
       location = location.toLowerCase();
+
       let response = await fetch(` 
                                 https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&elements=add:sunrise,add:sunset
-                            `);
+                            `);              
       if (response.ok) {
         let meteorologicalData = await response.json();
         return meteorologicalData;
@@ -14,7 +18,7 @@ class Meteorology {
     } catch (error) {
       console.error(error);
     } finally {
-      console.info("this is the end");
+      Loader.removeLoadingElement();
     }
   }
 

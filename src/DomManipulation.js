@@ -19,18 +19,23 @@ class DomManipulation {
             e.preventDefault();
 
             const location = document.querySelector("#search").value;
-            let meteoData = Meteorology.getMeteorologicalData(location);
+            if(location != "") {
+                let meteoData = Meteorology.getMeteorologicalData(location);
 
-            meteoData.then((response) => {
-                if(typeof response === 'object') {
-                    let usefulMeteorologicalData = Meteorology.getUsefulMeteorologicalData(response);
-                    this.showWeatherDataFromToday(usefulMeteorologicalData);
+                meteoData.then((response) => {
+                    if(typeof response === 'object') {
+                        let usefulMeteorologicalData = Meteorology.getUsefulMeteorologicalData(response);
+                        this.showWeatherDataFromToday(usefulMeteorologicalData);
 
-                    //remove the current day
-                    response.days.splice(0,1)
-                    DomManipulation.showNextDaysWeather(response.days);
-                }
-            })
+                        //remove the current day
+                        response.days.splice(0,1)
+                        DomManipulation.showNextDaysWeather(response.days);
+                    }
+                })
+            }else{
+                console.log(1);
+            }
+
         })
     }
 
@@ -50,8 +55,8 @@ class DomManipulation {
         const heroRight = document.querySelector(".hero .main-containers .right")
         
         headerLeft.textContent = ``;
-        heroLeft.textContent = ``;
-        heroRight.textContent = ``;
+        // heroLeft.textContent = ``;
+        // heroRight.textContent = ``;
 
         const address = document.createElement("h1");
         const today = document.createElement("p");

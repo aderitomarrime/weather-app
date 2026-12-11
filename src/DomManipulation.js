@@ -48,23 +48,17 @@ class DomManipulation {
             console.log(convertedTemps)
         }
 
-        let todayDate = new Date();
-        let todayDateFormated = format(todayDate,"EEEE, dd MMMM yyyy | p");
-
         const header = document.querySelector(".header");
-        const headerLeft = document.querySelector(".header .left")
+        const headerLeftCity = document.querySelector(".header .left .city")
 
         const hero = document.querySelector(".hero");
         const heroTitle = document.querySelector(".hero .title");
         const heroLeft = document.querySelector(".hero .main-containers .left")
         const heroRight = document.querySelector(".hero .main-containers .right")
         
-        headerLeft.textContent = ``;
-        // heroLeft.textContent = ``;
-        // heroRight.textContent = ``;
+        headerLeftCity.textContent = ``;
 
         const address = document.createElement("h1");
-        const today = document.createElement("p");
 
         const heroTemp = document.createElement("div");
         const heroTempExtra = document.createElement("div");
@@ -97,7 +91,6 @@ class DomManipulation {
         tempFeelsLikeContainer.className = "feelslike";
 
         address.textContent = `${weatherData.address}`;
-        today.textContent = `${todayDateFormated}`;
 
         heroTempTitle.textContent = `${weatherData.temp}`
 
@@ -117,8 +110,7 @@ class DomManipulation {
         let temnow = Temperature.convertCelsiusToFahrenheit(weatherData.temp)
         Temperature.convertFahrenheitToCelsius(temnow);
 
-        headerLeft.appendChild(address);
-        headerLeft.appendChild(today);
+        headerLeftCity.appendChild(address);
 
         heroLeft.appendChild(heroTemp);
         heroLeft.appendChild(heroIcon);
@@ -300,6 +292,17 @@ class DomManipulation {
 
             daysBoxes.appendChild(dayBox)
         })
+    }
+
+    static showTodaysDate() {
+        const headerLeftDate = document.querySelector(".header .left .date")
+
+        let todayDate = new Date();
+        let todayDateFormated = format(todayDate,"EEEE, dd MMMM yyyy | p");
+        const today = document.createElement("p");
+
+        today.textContent = `${todayDateFormated}`;
+        headerLeftDate.appendChild(today);
     }
 }
 

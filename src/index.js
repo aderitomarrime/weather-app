@@ -3,6 +3,7 @@ import { Meteorology } from "./Meteorology.js";
 import { DomManipulation } from "./DomManipulation.js";
 
 DomManipulation.searchMeteorologicalData();
+DomManipulation.showTodaysDate();
 
 //set default city for meteorological data
 let meteoData = Meteorology.getMeteorologicalData("Maputo");

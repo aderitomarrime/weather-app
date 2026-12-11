@@ -10,6 +10,7 @@ import sunset from "./images/sunset.svg";
 import wind from "./images/wind.svg";
 
 class DomManipulation {
+    static activeThermometriScale = "celsius";
 
     // Search meteorological data from user input
     static searchMeteorologicalData() {
@@ -32,8 +33,6 @@ class DomManipulation {
                         DomManipulation.showNextDaysWeather(response.days);
                     }
                 })
-            }else{
-                console.log(1);
             }
 
         })
@@ -41,8 +40,13 @@ class DomManipulation {
 
     //show weather data from today in the page
     static showWeatherDataFromToday(weatherData){
+        
+        if(this.activeThermometriScale == "fahrenheit") {
+            let convertedTemps = DomManipulation.changeThermometriScale([weatherData.feelslike, weatherData.temp, weatherData.tempmax, weatherData.tempmin],this.activeThermometriScale);
+            
+            [weatherData.feelslike, weatherData.temp, weatherData.tempmax, weatherData.tempmin] = convertedTemps
+        }
 
-        let activeThermometriScale = "celsius";
         let todayDate = new Date();
         let todayDateFormated = format(todayDate,"EEEE, dd MMMM yyyy | p");
 
@@ -138,34 +142,34 @@ class DomManipulation {
 
         //if clicked and active scale is celsius convert temp to fahrenheit
         buttonCelsius.addEventListener("click", ()=> {
-            if(activeThermometriScale != "celsius") {
+            if(this.activeThermometriScale != "celsius") {
                 let elements = [heroTempTitle, tempMax, tempMin]
                 let nextDays = document.querySelectorAll(".boxes .box .temp-container p");
                 nextDays = Array.from(nextDays);
 
-                DomManipulation.changeThermometriScale(elements,activeThermometriScale)
-                DomManipulation.changeThermometriScale(nextDays,activeThermometriScale) 
+                DomManipulation.changeThermometriScale(elements,this.activeThermometriScale)
+                DomManipulation.changeThermometriScale(nextDays,this.activeThermometriScale) 
 
                 buttonCelsius.className = "active";
                 buttonFahrenheit.className = "";
 
-                activeThermometriScale = "celsius"
+                this.activeThermometriScale = "celsius"
             }
         })
 
         //if clicked and active scale is fahrenheit convert temp to celsius
         buttonFahrenheit.addEventListener("click", ()=> {
-            if(activeThermometriScale != "fahrenheit") {
+            if(this.activeThermometriScale != "fahrenheit") {
                 let elements = [heroTempTitle, tempMax, tempMin]
                 let nextDays = document.querySelectorAll(".boxes .box .temp-container p");
                 nextDays = Array.from(nextDays);
 
-                DomManipulation.changeThermometriScale(elements,activeThermometriScale)
-                DomManipulation.changeThermometriScale(nextDays,activeThermometriScale)
+                DomManipulation.changeThermometriScale(elements,this.activeThermometriScale)
+                DomManipulation.changeThermometriScale(nextDays,this.activeThermometriScale)
 
                 buttonCelsius.className = ""
                 buttonFahrenheit.className = "active";
-                activeThermometriScale = "fahrenheit"
+                this.activeThermometriScale = "fahrenheit"
 
             }
         })
@@ -198,18 +202,36 @@ class DomManipulation {
 
     // a function to change the weather scale, celsius to fahrenheit or vice versa
     static changeThermometriScale(array,scale) {
-        array.forEach(element => {
-            let temp = Number(element.textContent)
-            let convertedTemp = null;
+        let convertedTemps = []
 
-            if(scale == "celsius") {
-                convertedTemp = Temperature.convertCelsiusToFahrenheit(temp)
+        array.forEach(element => {
+            if(typeof element == "object") {
+                let temp = Number(element.textContent)
+                let convertedTemp = null;
+
+                if(scale == "celsius") {
+                    convertedTemp = Temperature.convertCelsiusToFahrenheit(temp)
+                }else {
+                    convertedTemp = Temperature.convertFahrenheitToCelsius(temp)
+                }
+                
+                element.textContent = convertedTemp;
             }else {
-                convertedTemp = Temperature.convertFahrenheitToCelsius(temp)
+
+                let temp = Number(element)
+                let convertedTemp = null;
+
+                if(scale == "fahrenheit") {
+                    convertedTemp = Temperature.convertCelsiusToFahrenheit(temp)
+                }
+
+                element = convertedTemp;
+                convertedTemps.push(element)
             }
-            
-            element.textContent = convertedTemp;
         });
+
+        return convertedTemps
+
     }
 
     static showNextDaysWeather(days){
@@ -227,6 +249,13 @@ class DomManipulation {
 
         //create box for each weather day
         days.forEach((day)=> {
+
+            if(this.activeThermometriScale == "fahrenheit") {
+
+                let convertedTemps = DomManipulation.changeThermometriScale([day.tempmax,day.tempmin],this.activeThermometriScale);
+                
+                [day.tempmax,day.tempmin] = convertedTemps
+            }
             
             let convertedDay = parseISO(day.datetime);
             let formatedDay = format(convertedDay, "EEEE")

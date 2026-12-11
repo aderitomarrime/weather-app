@@ -45,6 +45,7 @@ class DomManipulation {
             let convertedTemps = DomManipulation.changeThermometriScale([weatherData.feelslike, weatherData.temp, weatherData.tempmax, weatherData.tempmin],this.activeThermometriScale);
             
             [weatherData.feelslike, weatherData.temp, weatherData.tempmax, weatherData.tempmin] = convertedTemps
+            console.log(convertedTemps)
         }
 
         let todayDate = new Date();
@@ -77,8 +78,10 @@ class DomManipulation {
         const tempMaxMin = document.createElement("div")
         const tempMaxContainer = document.createElement("div")
         const tempMinContainer = document.createElement("div")
+        const tempFeelsLikeContainer = document.createElement("div")
         const tempMaxContainerLabel = document.createElement("p")
         const tempMinContainerLabel = document.createElement("p")
+        const tempFeelsLikeLabel = document.createElement("p")
         const tempMax = document.createElement("p")
         const tempMin = document.createElement("p")
         let icon = null;
@@ -91,6 +94,7 @@ class DomManipulation {
         tempMaxMin.className = "max-min";
         tempMaxContainer.className = "max";
         tempMinContainer.className = "min";
+        tempFeelsLikeContainer.className = "feelslike";
 
         address.textContent = `${weatherData.address}`;
         today.textContent = `${todayDateFormated}`;
@@ -99,7 +103,8 @@ class DomManipulation {
 
         buttonCelsius.textContent = "°C"
         buttonFahrenheit.textContent = "°F";
-        heroTempFeelsLike.textContent = `Feels like: ${weatherData.feelslike}`
+        tempFeelsLikeLabel.textContent = "Feels like:";
+        heroTempFeelsLike.textContent = `${weatherData.feelslike}`
         conditions.textContent = `${weatherData.conditions}`
         tempMax.textContent = `${weatherData.tempmax}`
         tempMin.textContent = `${weatherData.tempmin}`
@@ -122,7 +127,9 @@ class DomManipulation {
         heroTempExtra.appendChild(heroTempTitle)
         heroTempExtra.appendChild(buttonCelsius)
         heroTempExtra.appendChild(buttonFahrenheit)
-        heroTemp.appendChild(heroTempFeelsLike)
+        heroTemp.appendChild(tempFeelsLikeContainer)
+        tempFeelsLikeContainer.appendChild(tempFeelsLikeLabel)
+        tempFeelsLikeContainer.appendChild(heroTempFeelsLike)
         heroIcon.appendChild(weatherIcon)
         heroIcon.appendChild(conditions)
         heroIcon.appendChild(tempMaxMin)
@@ -143,7 +150,7 @@ class DomManipulation {
         //if clicked and active scale is celsius convert temp to fahrenheit
         buttonCelsius.addEventListener("click", ()=> {
             if(this.activeThermometriScale != "celsius") {
-                let elements = [heroTempTitle, tempMax, tempMin]
+                let elements = [heroTempTitle, heroTempFeelsLike, tempMax, tempMin, ]
                 let nextDays = document.querySelectorAll(".boxes .box .temp-container p");
                 nextDays = Array.from(nextDays);
 
@@ -160,7 +167,7 @@ class DomManipulation {
         //if clicked and active scale is fahrenheit convert temp to celsius
         buttonFahrenheit.addEventListener("click", ()=> {
             if(this.activeThermometriScale != "fahrenheit") {
-                let elements = [heroTempTitle, tempMax, tempMin]
+                let elements = [heroTempTitle, heroTempFeelsLike, tempMax, tempMin]
                 let nextDays = document.querySelectorAll(".boxes .box .temp-container p");
                 nextDays = Array.from(nextDays);
 

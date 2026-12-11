@@ -106,6 +106,7 @@ class DomManipulation {
 
         icon = Temperature.getConditionIcon(weatherData.icon);
         weatherIcon.setAttribute("src", `${icon}`);
+        weatherIcon.setAttribute("title", `${weatherData.icon}`);
 
         let temnow = Temperature.convertCelsiusToFahrenheit(weatherData.temp)
         Temperature.convertFahrenheitToCelsius(temnow);
@@ -278,6 +279,7 @@ class DomManipulation {
             weekDay.textContent = `${formatedDay}`
             icon = Temperature.getConditionIcon(`${day.icon}`)
             weatherIcon.src = icon;
+            weatherIcon.setAttribute(`title`, `${day.icon}`)
             tempMax.textContent = `${day.tempmax}`
             tempMin.textContent = `${day.tempmin}`
 

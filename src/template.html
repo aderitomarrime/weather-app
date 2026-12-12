@@ -9,36 +9,40 @@
     <title>Weather App</title>
   </head>
   <body>
-    <div class="header">
-      <div class="left">
-        <div class="city"></div>
-        <div class="date"></div>
+    <div class="all">
+      
+      <div class="header">
+        <div class="left">
+          <div class="city"></div>
+          <div class="date"></div>
+        </div>
+        <div class="right">
+          <form action="">
+            <div class="search-group">
+              <label for="search"><search></search></label>
+              <input type="search" name="search" id="search" placeholder="Enter city name"/>
+              <span class="error" aria-live="polite"></span>
+            </div>
+            <input type="submit" value="Search" />
+          </form>
+        </div>
       </div>
-      <div class="right">
-        <form action="">
-          <div class="search-group">
-            <label for="search"><search></search></label>
-            <input type="search" name="search" id="search" />
-            <span class="error" aria-live="polite"></span>
-          </div>
-          <input type="submit" value="Search" />
-        </form>
-      </div>
-    </div>
 
-    <div class="hero">
-      <div class="title">
-        <h2>Today's Weather</h2>
+      <div class="hero">
+        <div class="title">
+          <h2>Today's Weather</h2>
+        </div>
+        <div class="main-containers">
+          <div class="left"></div>
+          <div class="right"></div>
+        </div>
       </div>
-      <div class="main-containers">
-        <div class="left"></div>
-        <div class="right"></div>
-      </div>
-    </div>
 
-    <div class="next-days">
-      <div class="tittle"></div>
-      <div class="boxes"></div>
+      <div class="next-days">
+        <div class="tittle"></div>
+        <div class="boxes"></div>
+      </div>
+
     </div>
   </body>
 </html>

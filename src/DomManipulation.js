@@ -20,7 +20,13 @@ class DomManipulation {
             e.preventDefault();
 
             const location = document.querySelector("#search").value;
+
             if(location != "") {
+
+                //Change the city name to the name that is being serached
+                const city = document.querySelector(".header .city h1")
+                city.textContent = `${location}`;
+
                 let meteoData = Meteorology.getMeteorologicalData(location);
 
                 meteoData.then((response) => {
@@ -305,6 +311,14 @@ class DomManipulation {
 
         today.textContent = `${todayDateFormated}`;
         headerLeftDate.appendChild(today);
+    }
+
+    static showErrorMessage(location){
+        const span = document.querySelector("form .error")
+        const input = document.querySelector("form #search")
+        
+        input.className = "invalid"
+        span.textContent = "Please, insert a valid address (eg: city or state or province)";
     }
 }
 

@@ -1,4 +1,5 @@
 import { Loader } from "./Loader.js";
+import { DomManipulation } from "./DomManipulation.js";
 
 class Meteorology {
   static async getMeteorologicalData(location) {
@@ -16,6 +17,7 @@ class Meteorology {
         throw new Error("not found");
       }
     } catch (error) {
+      DomManipulation.showErrorMessage();
       console.error(error);
     } finally {
       Loader.removeLoadingElement();

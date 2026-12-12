@@ -320,6 +320,14 @@ class DomManipulation {
         input.className = "invalid"
         span.textContent = "Please, insert a valid address (eg: city or state or province)";
     }
+
+    static removeErrorMessage(location){
+        const span = document.querySelector("form .error")
+        const input = document.querySelector("form #search")
+        
+        input.className = "valid"
+        span.textContent = "";
+    }
 }
 
 export { DomManipulation }

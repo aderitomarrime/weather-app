@@ -11,6 +11,7 @@ class Meteorology {
                                 https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&elements=add:sunrise,add:sunset
                             `);              
       if (response.ok) {
+        DomManipulation.removeErrorMessage();
         let meteorologicalData = await response.json();
         return meteorologicalData;
       } else {

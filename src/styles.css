@@ -218,6 +218,35 @@ body .all .header .right form {
   gap: calc(var(--spacing)*2);
 }
 
+
+body .all .header .right form .search-group {
+  display: flex;
+  align-items: center;
+}
+
+body .all .header .right form .search-group .input-m {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+body .all .header .right form .search-group .input-m span {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--ls-sm);
+  line-height: var(--lh-sm);
+  color: var(--red);
+  position: absolute;
+  top: 104%;
+}
+
+body .all .header .right form .search-group svg {
+  width: calc(var(--spacing)*7.5);
+  height: calc(var(--spacing)*7.5);
+  fill: var(--slate-grey);
+  cursor: pointer;
+}
+
 body .all .header .right form .search-group input {
   width: calc(var(--spacing)*70);
   border-radius: var(--br-md);
@@ -458,6 +487,7 @@ body .all .hero .main-containers .right .container .container-info p {
   font-weight: var(--fw-medium);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  text-align: center;
 }
 
 .next-days .boxes .box img {

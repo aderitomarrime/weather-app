@@ -249,7 +249,7 @@ class DomManipulation {
 
     static showNextDaysWeather(days){
 
-        const daysTitle = document.querySelector(".next-days .boxes")
+        const daysTitle = document.querySelector(".next-days .title")
         const daysBoxes = document.querySelector(".next-days .boxes")
 
         const daysTitleText = document.createElement("h1");
@@ -271,23 +271,26 @@ class DomManipulation {
             }
             
             let convertedDay = parseISO(day.datetime);
-            let formatedDay = format(convertedDay, "EEEE")
+            let formatedDay = format(convertedDay, "iii, MMM d")
 
             const dayBox = document.createElement("div");
             const weekDayContainer = document.createElement("div");
             const weatherIconContainer = document.createElement("div");
             const tempContainer = document.createElement("div");
+            const rainContainer = document.createElement("div");
 
             const weekDay = document.createElement("h2");
             const weatherIcon = document.createElement("img");
             const tempMax = document.createElement("p");
             const tempMin = document.createElement("p");
+            const rain = document.createElement("p");
             let icon = null;
 
             dayBox.className = "box";
             weekDayContainer.className = "week-day";
             weatherIconContainer.className = "icon-container";
             tempContainer.className = "temp-container";
+            rainContainer.className = "rain-container";
 
             weekDay.textContent = `${formatedDay}`
             icon = Temperature.getConditionIcon(`${day.icon}`)
@@ -295,15 +298,18 @@ class DomManipulation {
             weatherIcon.setAttribute(`title`, `${day.icon}`)
             tempMax.textContent = `${day.tempmax}`
             tempMin.textContent = `${day.tempmin}`
+            rain.textContent = `Rain: ${day.precipprob}%`
 
             dayBox.appendChild(weekDayContainer)
             dayBox.appendChild(weatherIconContainer)
             dayBox.appendChild(tempContainer)
+            dayBox.appendChild(rainContainer)
 
             weekDayContainer.appendChild(weekDay)
             weatherIconContainer.appendChild(weatherIcon)
             tempContainer.appendChild(tempMax)
             tempContainer.appendChild(tempMin)
+            rainContainer.appendChild(rain)
 
             daysBoxes.appendChild(dayBox)
         })

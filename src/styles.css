@@ -82,11 +82,12 @@
   --border-50-transparent: color-mix(in srgb, white 50%, transparent);
 
   /*colors*/
-  --cool-steel: #8C9D9E;
-  --lavender-grey: #838BAE;
+  --dusty-denim: #748cabd0;
+  --bright-snow: #f7f9f9;
   --white-smoke: #F2F2F2;
-  --slate-grey: #73768b;
-  --yale-blue: #094074;
+  --sage-green: #679436;
+  --blue-slate: #3e5c76;
+  --clay-soil: #6a3e37;
   --yellow: #FFD400;
   --red: #FF0052;
 
@@ -175,6 +176,7 @@ body {
   font-family: var(--default-font-family);
   min-height: 100dvh;
   padding: calc(var(--spacing)*6);
+  background-color: var(--blue-slate);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -185,7 +187,6 @@ body .all {
   max-width: var(--container-lg);
   width: 100%;
   margin: 0 auto;
-  border: 1px solid black;
   display: flex;
   flex-direction: column;
   gap: calc(var(--spacing)*8);
@@ -195,6 +196,9 @@ body .all .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-radius: var(--br-md);
+  padding: calc(var(--spacing)*4);
+  background-color: var(--dusty-denim);
 }
 
 body .all .header .left h1 {
@@ -203,6 +207,7 @@ body .all .header .left h1 {
   letter-spacing: var(--ls-3xl);
   line-height: var(--lh-3xl);
   text-transform: capitalize;
+  color: var(--bright-snow);
 }
 
 body .all .header .left p {
@@ -210,6 +215,7 @@ body .all .header .left p {
   font-weight: var(--fw-light);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  color: var(--bright-snow);
 }
 
 body .all .header .right form {
@@ -235,7 +241,7 @@ body .all .header .right form .search-group .input-m span {
   font-weight: var(--fw-light);
   letter-spacing: var(--ls-sm);
   line-height: var(--lh-sm);
-  color: var(--red);
+  color: var(--bright-snow);
   position: absolute;
   top: 104%;
 }
@@ -243,7 +249,7 @@ body .all .header .right form .search-group .input-m span {
 body .all .header .right form .search-group svg {
   width: calc(var(--spacing)*7.5);
   height: calc(var(--spacing)*7.5);
-  fill: var(--slate-grey);
+  fill: var(--bright-snow);
   cursor: pointer;
 }
 
@@ -255,17 +261,41 @@ body .all .header .right form .search-group input {
   outline: none;
 }
 
+body .all .header .right form .search-group input::placeholder {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--ls-md);
+  line-height: var(--lh-md);
+  color: var(--blue-slate);
+}
+
+body .all .header .right form .search-group input:focus {
+  box-shadow: 0 0 0px 2px var(--blue-slate);
+}
+
+body .all .header .right form .search-group input.invalid {
+  border-color: var(--red);
+  box-shadow: 0 0 1px 1px var(--red);
+}
+
+body .all .header .right form .search-group input.valid {
+  border-color: var(--border);
+}
+
 body .all .header .right form > input {
   border: none;
   outline: none;
-  background-color: var(--slate-grey);
   color: var(--white-total);
   font-weight: var(--fw-bold);
   padding: calc(var(--spacing)*1) calc(var(--spacing)*4);
   border-radius: var(--br-md);
   cursor: pointer;
-  /* position: relative;
-  left: calc(var(--spacing)*-4); */
+  color: var(--white-snow);
+  background-color: var(--clay-soil);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-md);
+  line-height: var(--lh-md);
 }
 
 body .all .hero{
@@ -279,6 +309,7 @@ body .all .hero .title h2 {
   font-weight: var(--fw-medium);
   letter-spacing: var(--ls-2xl);
   line-height: var(--lh-2xl);
+  color: var(--bright-snow);
 }
 
 body .all .hero .main-containers {
@@ -288,10 +319,10 @@ body .all .hero .main-containers {
 
 body .all .hero .main-containers .left,
 body .all .hero .main-containers .right {
-  border: 1px solid var(--border);
   border-radius: var(--br-md);
   flex: 1;
   padding: calc(var(--spacing)*4);
+  background-color: var(--dusty-denim);
 }
 
 body .all .hero .main-containers .left {
@@ -331,6 +362,7 @@ body .all .hero .main-containers .left .temp .temp-extra h1 {
   font-weight: var(--fw-semi-bold);
   letter-spacing: var(--ls-5xl);
   line-height: var(--lh-5xl);
+  color: var(--bright-snow);
 }
 
 body .all .hero .main-containers .left .temp .temp-extra {
@@ -352,9 +384,9 @@ body .all .hero .main-containers .left .temp .temp-extra .head > div {
 }
 
 body .all .hero .main-containers .left .temp .temp-extra .head > div  div {
-  width: calc(var(--spacing)*0.5);
+  width: calc(var(--spacing)*0.3);
   height: 100%;
-  background-color: var(--border);
+  background-color: var(--bright-snow);
 } 
 
 body .all .hero .main-containers .left .temp .temp-extra button {
@@ -362,14 +394,15 @@ body .all .hero .main-containers .left .temp .temp-extra button {
   border: none;
   outline: none;
   font-size: var(--fs-2xl);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-extra-light);
   letter-spacing: var(--ls-2xl);
   line-height: var(--lh-2xl);
   cursor: pointer;
+  color: var(--bright-snow);
 }
 
 body .all .hero .main-containers .left .temp .temp-extra button.active {
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-extra-bold);
 }
 
 body .all .hero .main-containers .left .temp .feelslike p {
@@ -377,6 +410,7 @@ body .all .hero .main-containers .left .temp .feelslike p {
   font-weight: var(--fw-light);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  color: var(--bright-snow);
 }
 
 body .all .hero .main-containers .left .icon img {
@@ -389,6 +423,7 @@ body .all .hero .main-containers .left .icon h3 {
   font-weight: var(--fw-semi-bold);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  color: var(--bright-snow);
 }
 
 body .all .hero .main-containers .left .icon p {
@@ -396,6 +431,7 @@ body .all .hero .main-containers .left .icon p {
   font-weight: var(--fw-light);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  color: var(--bright-snow);
 }
 
 body .all .hero .main-containers .left .icon .max-min,
@@ -427,13 +463,13 @@ body .all .hero .main-containers .right .container {
 body .all .hero .main-containers .right .container .container-icon {
   display: flex;
   align-items: center;
-  border: 1px solid var(--border);
   border-radius: var(--br-md);
   padding: calc(var(--spacing)*1);
+  background-color: color-mix(in srgb, var(--dusty-denim) 80%, white);
 }
 
 body .all .hero .main-containers .right .container .container-icon img {
-  filter: brightness(0) saturate(100%)
+  filter: brightness(0) saturate(100%) invert(99%) sepia(3%) saturate(2933%) hue-rotate(60deg) brightness(123%) contrast(95%);
 }
 
 body .all .hero .main-containers .right .container .container-info h3 {
@@ -441,6 +477,7 @@ body .all .hero .main-containers .right .container .container-info h3 {
   font-weight: var(--fw-medium);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  color: var(--bright-snow);
 }
 
 body .all .hero .main-containers .right .container .container-info p {
@@ -448,6 +485,7 @@ body .all .hero .main-containers .right .container .container-info p {
   font-weight: var(--fw-light);
   letter-spacing: var(--ls-sm);
   line-height: var(--lh-sm);
+  color: var(--bright-snow);
 }
 
 .next-days {
@@ -461,15 +499,15 @@ body .all .hero .main-containers .right .container .container-info p {
   font-weight: var(--fw-medium);
   letter-spacing: var(--ls-2xl);
   line-height: var(--lh-2xl);
+  color: var(--bright-snow);
 }
 
 .next-days .boxes {
   display: grid;
   gap: calc(var(--spacing) * 4);
   grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing) * 30), 1fr));
-  border: 1px solid var(--border);
   border-radius: var(--br-md);
-  padding: calc(var(--spacing) * 6) 0;
+  padding: calc(var(--spacing) * 4) 0;
 }
 
 .next-days .boxes .box {
@@ -477,9 +515,9 @@ body .all .hero .main-containers .right .container .container-info p {
   flex-direction: column;
   align-items: center;
   gap: calc(var(--spacing) * 2);
-  border: 1px solid var(--border);
   border-radius: var(--br-md);
   padding: calc(var(--spacing) * 1);
+  background-color: var(--dusty-denim);
 }
 
 .next-days .boxes .box h2 {
@@ -488,6 +526,7 @@ body .all .hero .main-containers .right .container .container-info p {
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
   text-align: center;
+  color: var(--bright-snow);
 }
 
 .next-days .boxes .box img {
@@ -505,17 +544,19 @@ body .all .hero .main-containers .right .container .container-info p {
   font-weight: var(--fw-light);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  color: var(--bright-snow);
 }
 
 .next-days .boxes .box .temp-container p:first-child{
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-extra-bold);
 }
 
 .next-days .boxes .box .rain-container p {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-extra-light);
   letter-spacing: var(--ls-sm);
   line-height: var(--lh-sm);
+  color: var(--bright-snow);
 }
 
 .main-containers .left img,

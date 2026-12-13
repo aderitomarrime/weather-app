@@ -68,8 +68,11 @@ class DomManipulation {
 
         const heroTemp = document.createElement("div");
         const heroTempExtra = document.createElement("div");
+        const heroTempExtraHead = document.createElement("div");
         const heroTempTitle = document.createElement("h1");
+        const buttons = document.createElement("div");
         const buttonCelsius = document.createElement("button");
+        const separate = document.createElement("div");
         const buttonFahrenheit = document.createElement("button");
         const heroTempFeelsLike = document.createElement("p");
         const heroIcon = document.createElement("div");
@@ -94,16 +97,17 @@ class DomManipulation {
         tempMaxMin.className = "max-min";
         tempMaxContainer.className = "max";
         tempMinContainer.className = "min";
+        heroTempExtraHead.className = "head";
         tempFeelsLikeContainer.className = "feelslike";
 
         address.textContent = `${weatherData.address}`;
 
-        heroTempTitle.textContent = `${weatherData.temp}`
+        heroTempTitle.textContent = `${(weatherData.temp).toFixed(1)}`
 
         buttonCelsius.textContent = "°C"
         buttonFahrenheit.textContent = "°F";
         tempFeelsLikeLabel.textContent = "Feels like:";
-        heroTempFeelsLike.textContent = `${weatherData.feelslike}`
+        heroTempFeelsLike.textContent = `${(weatherData.feelslike).toFixed(1)}`
         conditions.textContent = `${weatherData.conditions}`
         tempMax.textContent = `${weatherData.tempmax}`
         tempMin.textContent = `${weatherData.tempmin}`
@@ -123,10 +127,13 @@ class DomManipulation {
         heroLeft.appendChild(heroIcon);
 
         heroTemp.appendChild(heroTempExtra)
-        heroTempExtra.appendChild(heroTempTitle)
-        heroTempExtra.appendChild(buttonCelsius)
-        heroTempExtra.appendChild(buttonFahrenheit)
-        heroTemp.appendChild(tempFeelsLikeContainer)
+        heroTempExtraHead.appendChild(heroTempTitle)
+        heroTempExtraHead.appendChild(buttons)
+        buttons.appendChild(buttonCelsius)
+        buttons.appendChild(separate)
+        buttons.appendChild(buttonFahrenheit)
+        heroTempExtra.appendChild(heroTempExtraHead)
+        heroTempExtra.appendChild(tempFeelsLikeContainer)
         tempFeelsLikeContainer.appendChild(tempFeelsLikeLabel)
         tempFeelsLikeContainer.appendChild(heroTempFeelsLike)
         heroIcon.appendChild(weatherIcon)

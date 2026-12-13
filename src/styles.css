@@ -239,17 +239,188 @@ body .all .header .right form > input {
   left: calc(var(--spacing)*-4); */
 }
 
-.main-containers .left img {
-    width: 80px;
-    height: 80px;
+body .all .hero{
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing)*2);
 }
 
-.main-containers .right img {
-    width: 30px;
-    height: 30px;
+body .all .hero .main-containers {
+  display: flex;
+  gap: calc(var(--spacing)*8);
+}
+
+body .all .hero .main-containers .left,
+body .all .hero .main-containers .right {
+  border: 1px solid var(--border);
+  border-radius: var(--br-md);
+  flex: 1;
+  padding: calc(var(--spacing)*4);
+}
+
+body .all .hero .main-containers .left {
+  display: flex;
+}
+
+body .all .hero .main-containers .left .temp,
+body .all .hero .main-containers .left .icon {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+body .all .hero .main-containers .left .temp {
+  gap: calc(var(--spacing)*2);
+}
+
+body .all .hero .main-containers .left .temp .temp-extra,
+body .all .hero .main-containers .left .temp .feelslike {
+  display: flex;
+  align-items: center;
+}
+
+body .all .hero .main-containers .left .temp .temp-extra {
+  gap: calc(var(--spacing)*3);
+}
+
+body .all .hero .main-containers .left .temp .feelslike { 
+  gap: calc(var(--spacing)*1);
+  align-self: self-start;
+}
+
+body .all .hero .main-containers .left .temp .temp-extra h1 {
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-semi-bold);
+  letter-spacing: var(--ls-5xl);
+  line-height: var(--lh-5xl);
+}
+
+body .all .hero .main-containers .left .temp .temp-extra {
+  flex-direction: column;
+}
+
+body .all .hero .main-containers .left .temp .temp-extra .head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing)*3);
+}
+
+body .all .hero .main-containers .left .temp .temp-extra .head > div {
+  display: flex;
+  align-items: center;
+  height: 50%;
+  gap: calc(var(--spacing)*2);
+  justify-content: center;
+}
+
+body .all .hero .main-containers .left .temp .temp-extra .head > div  div {
+  width: calc(var(--spacing)*0.5);
+  height: 100%;
+  background-color: var(--border);
+} 
+
+body .all .hero .main-containers .left .temp .temp-extra button {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--ls-2xl);
+  line-height: var(--lh-2xl);
+  cursor: pointer;
+}
+
+body .all .hero .main-containers .left .temp .temp-extra button.active {
+  font-weight: var(--fw-medium);
+}
+
+body .all .hero .main-containers .left .temp .feelslike p {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--ls-md);
+  line-height: var(--lh-md);
+}
+
+body .all .hero .main-containers .left .icon img {
+  width: calc(var(--spacing)*30);
+  height: calc(var(--spacing)*30);
+}
+
+body .all .hero .main-containers .left .icon h3 {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semi-bold);
+  letter-spacing: var(--ls-md);
+  line-height: var(--lh-md);
+}
+
+body .all .hero .main-containers .left .icon p {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--ls-md);
+  line-height: var(--lh-md);
+}
+
+body .all .hero .main-containers .left .icon .max-min,
+body .all .hero .main-containers .left .icon .max-min > div {
+  display: flex;
+}
+
+body .all .hero .main-containers .left .icon .max-min {
+  gap: calc(var(--spacing)*3);
+}
+
+body .all .hero .main-containers .left .icon .max-min > div {
+  gap: calc(var(--spacing)*1);
+}
+
+body .all .hero .main-containers .right {
+  flex: 1.1;
+  display: grid;
+  align-items: center;
+  gap: calc(var(--spacing)*1);
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing)*34),1fr));
+}
+
+body .all .hero .main-containers .right .container {
+  display: flex;
+  gap: calc(var(--spacing)*2);
+}
+
+body .all .hero .main-containers .right .container .container-icon {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--br-md);
+  padding: calc(var(--spacing)*1);
+}
+
+body .all .hero .main-containers .right .container .container-icon img {
+  filter: brightness(0) saturate(100%)
+}
+
+body .all .hero .main-containers .right .container .container-info h3 {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-md);
+  line-height: var(--lh-md);
+}
+
+body .all .hero .main-containers .right .container .container-info p {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--ls-sm);
+  line-height: var(--lh-sm);
+}
+
+.main-containers .left img,
+.main-containers .right img{
+  width: 30px;
+  height: 30px;
 }
 
 .boxes img {
-    width: 50px;
-    height: 50px;
+  width: 50px;
+  height: 50px;
 }

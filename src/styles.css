@@ -296,6 +296,11 @@ body .all .header .right form > input {
   font-weight: var(--fw-medium);
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
+  transition: 0.3s ease-in-out;
+}
+
+body .all .header .right form > input:hover {
+  background-color: color-mix(in srgb, var(--clay-soil), black 20%);
 }
 
 body .all .hero{
@@ -555,7 +560,7 @@ body .all .hero .main-containers .right .container .container-info p {
 
 .next-days .boxes .box .rain-container p {
   font-size: var(--fs-sm);
-  font-weight: var(--fw-extra-light);
+  font-weight: var(--fw-light);
   letter-spacing: var(--ls-sm);
   line-height: var(--lh-sm);
   color: var(--bright-snow);

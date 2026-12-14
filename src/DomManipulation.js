@@ -54,6 +54,9 @@ class DomManipulation {
             console.log(convertedTemps)
         }
 
+        let tempRounded = Number(weatherData.temp).toFixed(1);
+        let feelslikeRounded = Number(weatherData.feelslike).toFixed(1);
+
         const header = document.querySelector(".header");
         const headerLeftCity = document.querySelector(".header .left .city")
 
@@ -93,7 +96,12 @@ class DomManipulation {
         heroTempExtra.className = "temp-extra";
         heroIcon.className = "icon";
 
-        buttonCelsius.className = "active"
+        if(this.activeThermometriScale == "celsius") {
+            buttonCelsius.className = "active"
+        }else {
+            buttonFahrenheit.className = "active"
+        }
+
         tempMaxMin.className = "max-min";
         tempMaxContainer.className = "max";
         tempMinContainer.className = "min";
@@ -102,12 +110,12 @@ class DomManipulation {
 
         address.textContent = `${weatherData.address}`;
 
-        heroTempTitle.textContent = `${(weatherData.temp).toFixed(1)}`
+        heroTempTitle.textContent = `${tempRounded}`
 
         buttonCelsius.textContent = "°C"
         buttonFahrenheit.textContent = "°F";
         tempFeelsLikeLabel.textContent = "Feels like:";
-        heroTempFeelsLike.textContent = `${(weatherData.feelslike).toFixed(1)}`
+        heroTempFeelsLike.textContent = `${feelslikeRounded}`
         conditions.textContent = `${weatherData.conditions}`
         tempMax.textContent = `${weatherData.tempmax}`
         tempMin.textContent = `${weatherData.tempmin}`

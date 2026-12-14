@@ -243,7 +243,7 @@ body .all .header .right form .search-group .input-m span {
   line-height: var(--lh-sm);
   color: var(--bright-snow);
   position: absolute;
-  top: 104%;
+  top: 114%;
 }
 
 body .all .header .right form .search-group svg {
@@ -566,9 +566,13 @@ body .all .hero .main-containers .right .container .container-info p {
   color: var(--bright-snow);
 }
 
-.loader-container {
+.loader-container,
+.error-container {
   background-color: var(--dusty-denim);
   height: calc(var(--spacing) * 20);
+}
+
+.loader-container{
   position: relative;
 }
 
@@ -578,6 +582,24 @@ body .all .hero .main-containers .right .container .container-info p {
   position: absolute;
   inset: 0;
   margin: auto;
+}
+
+.error-container {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--spacing) * 4);
+}
+
+.error-container h2 {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semi-bold);
+  letter-spacing: var(--ls-lg);
+  line-height: var(--lh-lg);
+  color: var(--red);
+  background-color: white;
+  width: fit-content;
+  padding: calc(var(--spacing) * 1);
+  border-radius: var(--br-sm);
 }
 
 /* .main-containers .left img,

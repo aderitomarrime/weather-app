@@ -337,14 +337,43 @@ class DomManipulation {
     static showErrorMessage(location){
         const span = document.querySelector("form .error")
         const input = document.querySelector("form #search")
+        const message = document.createElement("h2");
+
+        message.textContent = "Data not found";
+        message.classList.add("error-message");
+
+        const message2 = message.cloneNode(true);
+        const message3 = message.cloneNode(true);
+
+        let divLeft = document.querySelector(".main-containers .left")
+        let divRight = document.querySelector(".main-containers .right")
+        let boxes = document.querySelector(".next-days .boxes")
+
+        divLeft.classList.add("error-container")
+        divRight.classList.add("error-container")
+        boxes.classList.add("error-container")
         
         input.className = "invalid"
         span.textContent = "Please, insert a valid address (e.g. London)";
+
+        divLeft.appendChild(message)
+        divRight.appendChild(message2)
+        boxes.appendChild(message3)
     }
 
     static removeErrorMessage(location){
         const span = document.querySelector("form .error")
         const input = document.querySelector("form #search")
+        let errorContainer = document.querySelectorAll(".error-container");
+        let messages = document.querySelectorAll(".error-message");
+
+        messages.forEach((message)=>{
+            message.remove();
+        })
+
+        errorContainer.forEach((container)=>{
+            container.classList.remove("error-container");
+        })
         
         input.className = "valid"
         span.textContent = "";

@@ -194,11 +194,16 @@ body .all {
 
 body .all .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   border-radius: var(--br-md);
   padding: calc(var(--spacing)*4);
   background-color: var(--dusty-denim);
+  width: 100%;
+}
+
+body .all .header .left {
+  flex: 1;
+  min-width: 0;
 }
 
 body .all .header .left h1 {
@@ -208,6 +213,10 @@ body .all .header .left h1 {
   line-height: var(--lh-3xl);
   text-transform: capitalize;
   color: var(--bright-snow);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 100%;
 }
 
 body .all .header .left p {
@@ -216,6 +225,10 @@ body .all .header .left p {
   letter-spacing: var(--ls-md);
   line-height: var(--lh-md);
   color: var(--bright-snow);
+}
+
+body .all .header .right {
+  flex-shrink: 0;
 }
 
 body .all .header .right form {
@@ -285,8 +298,6 @@ body .all .header .right form .search-group input.valid {
 body .all .header .right form > input {
   border: none;
   outline: none;
-  color: var(--white-total);
-  font-weight: var(--fw-bold);
   padding: calc(var(--spacing)*1) calc(var(--spacing)*4);
   border-radius: var(--br-md);
   cursor: pointer;
@@ -596,15 +607,146 @@ body .all .hero .main-containers .right .container .container-info p {
   letter-spacing: var(--ls-lg);
   line-height: var(--lh-lg);
   color: var(--red);
-  background-color: white;
+  background-color: var(--bright-snow);
   width: fit-content;
   padding: calc(var(--spacing) * 1);
   border-radius: var(--br-sm);
 }
 
-/* .main-containers .left img,
-.main-containers .right img,
-.next-days img {
-  width: 30px;
-  height: 30px;
-} */
+@media (max-width:770px) {
+  body .all .header {
+    flex-direction: column;
+    gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 8);
+  }
+
+  body .all .header .left {
+    text-align: center;
+  }
+
+  body .all .hero .main-containers {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  body .all .hero .main-containers .right {
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing) * 40), 1fr));
+    gap: calc(var(--spacing) * 4);
+  }
+
+  .next-days .boxes {
+    grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing) * 40), 1fr));
+  }
+}
+
+@media (max-width:530px) {
+  body {
+    padding: calc(var(--spacing) * 4);
+  }
+
+  body .all .header .left,
+  body .all .header .right {
+    width: 100%;
+  }
+
+  body .all .header .right form {
+    flex-direction: column;
+  }
+
+  body .all .header .right form .search-group svg {
+    display: none;
+  }
+
+  body .all .header .right form .search-group,
+  body .all .header .right form .search-group .input-m  {
+    width: 100%;
+  }
+
+  body .all .header .right form .search-group .input-m {
+    position: static;
+  }
+
+  body .all .header .right form .search-group .input-m span {
+    position: static;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 4px;
+  }
+
+  body .all .header .right form .search-group input {
+    width: 80%;
+    margin: 0 auto;
+  }
+
+  body .all .header .right form > input {
+    width: 80%;
+  }
+  
+ }
+
+ @media (max-width:450px) { 
+  :root {
+    font-size: 87.5%;
+  }
+
+  body .all .header .right form .search-group input {
+    width: 100%;
+  }
+
+  body .all .header .right form > input {
+    width: 100%;
+  }
+
+  body .all .header .right form .search-group .input-m span {
+    width: 100%;
+  }
+
+  .error-container .error-message {
+    margin: auto;
+  }
+ }
+
+@media (max-width:400px) {
+  body .all .hero .main-containers .left {
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  body .all .hero .main-containers .left.error-container {
+    flex-direction: row;
+  }
+
+  body .all .hero .main-containers .left .temp-extra .feelslike {
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero .main-containers .left .temp {
+    order: 1;
+  }
+
+  body .all .hero .main-containers .left .icon img {
+    width: calc(var(--spacing) * 36);
+    height: calc(var(--spacing) * 36);
+    max-width: 100%;
+  }
+
+  body .all .hero .title h2,
+  .next-days .title h1 {
+    text-align: center;
+  }
+  
+}
+@media (max-width:230px) { 
+  :root {
+    font-size: 70%;
+  }
+
+  body .all .hero .main-containers .left .temp .temp-extra .head {
+    flex-direction: column;
+  }
+
+}
+

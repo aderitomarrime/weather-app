@@ -12,6 +12,10 @@ class Loader {
         let divRight = document.querySelector(".main-containers .right")
         let boxes = document.querySelector(".next-days .boxes")
 
+        divLeft.classList.add("loader-container")
+        divRight.classList.add("loader-container")
+        boxes.classList.add("loader-container")
+
         divLeft.textContent = ``;
         divRight.textContent = ``;
         boxes.textContent = ``;
@@ -22,11 +26,16 @@ class Loader {
     }
 
     static removeLoadingElement() {
+        let loaderContainer = document.querySelectorAll(".loader-container");
         let imgs = document.querySelectorAll(".loader");
         let imgsArray = Array.from(imgs);
 
         imgsArray.forEach((img)=>{
             img.remove();
+        })
+
+        loaderContainer.forEach((container)=>{
+            container.classList.remove("loader-container");
         })
     }
 }

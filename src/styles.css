@@ -301,7 +301,7 @@ body .all .header .right form > input {
 body .all .hero{
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing)*2);
+  gap: calc(var(--spacing)*4);
 }
 
 body .all .hero .title h2 {
@@ -470,6 +470,8 @@ body .all .hero .main-containers .right .container .container-icon {
 
 body .all .hero .main-containers .right .container .container-icon img {
   filter: brightness(0) saturate(100%) invert(99%) sepia(3%) saturate(2933%) hue-rotate(60deg) brightness(123%) contrast(95%);
+  width: calc(var(--spacing) * 7);
+  height: calc(var(--spacing) * 7);
 }
 
 body .all .hero .main-containers .right .container .container-info h3 {
@@ -491,7 +493,7 @@ body .all .hero .main-containers .right .container .container-info p {
 .next-days {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 2);
+  gap: calc(var(--spacing) * 4);
 }
 
 .next-days .title h1 {
@@ -507,7 +509,7 @@ body .all .hero .main-containers .right .container .container-info p {
   gap: calc(var(--spacing) * 4);
   grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing) * 30), 1fr));
   border-radius: var(--br-md);
-  padding: calc(var(--spacing) * 4) 0;
+  padding-bottom: calc(var(--spacing) * 4);
 }
 
 .next-days .boxes .box {
@@ -559,9 +561,23 @@ body .all .hero .main-containers .right .container .container-info p {
   color: var(--bright-snow);
 }
 
-.main-containers .left img,
+.loader-container {
+  background-color: var(--dusty-denim);
+  height: calc(var(--spacing) * 20);
+  position: relative;
+}
+
+.loader-container img {
+  width: calc(var(--spacing) * 16);
+  height: calc(var(--spacing) * 16);
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+/* .main-containers .left img,
 .main-containers .right img,
 .next-days img {
   width: 30px;
   height: 30px;
-}
+} */
